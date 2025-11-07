@@ -1,0 +1,53 @@
+{
+  "name": "github-account-manager",
+  "version": "1.0.0",
+  "description": "Electron app for managing multiple GitHub accounts with Git configurations",
+  "homepage": "./",
+  "main": "main.js",
+  "scripts": {
+    "start": "DISABLE_ESLINT_PLUGIN=true npm run build && electron .",
+    "dev": "REACT_APP_DEV=true concurrently \"npm run dev:react\" \"wait-on http://localhost:3000 && REACT_APP_DEV=true electron .\"",
+    "dev:react": "DISABLE_ESLINT_PLUGIN=true react-scripts start",
+    "build": "DISABLE_ESLINT_PLUGIN=true react-scripts build",
+    "build:electron": "npm run build && electron-builder",
+    "electron": "electron ."
+  },
+  "keywords": [
+    "electron",
+    "github",
+    "git",
+    "account-manager"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "crypto-js": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "autoprefixer": "^10.4.16",
+    "concurrently": "^8.2.2",
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "postcss": "^8.4.32",
+    "react-scripts": "5.0.1",
+    "tailwindcss": "^3.3.6",
+    "wait-on": "^7.2.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
+
